@@ -36,34 +36,34 @@
       "country": "de",
       "countryName": "Deutschland",
       "kind": "routing",
-      "version": "2026-11-v1",
-      "sizeBytes": 3497420800,
-      "sha256": "670ef81321bc86492b67c5aa9b90f1687f3a2e2f5eafce729037b3d647df0f32",
+      "version": "2026-12-v1",
+      "sizeBytes": 3505756160,
+      "sha256": "da3b444db2b7490198ab57f6007d219f5070e2db69176da11fe3ad6188b5348e",
       "fileName": "valhalla_tiles.tar",
       "parts": [
         {
           "name": "valhalla_tiles.tar.part00",
           "sizeBytes": 1073741824,
-          "sha256": "03d8d047e0aac781eb0ef4a7ba0985385dcdcf1c6659fc557ba5e2a4222f1fb8",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-11-v1/valhalla_tiles.tar.part00"
+          "sha256": "af9e47dc3f441f51b90a0c38b31b340ca964724086b0ccde48b9d17f220d5a75",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-12-v1/valhalla_tiles.tar.part00"
         },
         {
           "name": "valhalla_tiles.tar.part01",
           "sizeBytes": 1073741824,
-          "sha256": "445ede058e49d90fda9dad84e6ac56d9d5636213a776e7e71de2f6f6b24eca8c",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-11-v1/valhalla_tiles.tar.part01"
+          "sha256": "f7ec4e1f9826e01c5d62a001428b6595e1f2c649b2429c01abe2d4b178a3bf42",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-12-v1/valhalla_tiles.tar.part01"
         },
         {
           "name": "valhalla_tiles.tar.part02",
           "sizeBytes": 1073741824,
-          "sha256": "906bfe11d06221cffb65a260dd306a57b7387c6795c2625a4a5622d40442acf2",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-11-v1/valhalla_tiles.tar.part02"
+          "sha256": "f3096d960d6e88c40e4043b376dcce5d9d82d487e80c0ee675342e239e526c75",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-12-v1/valhalla_tiles.tar.part02"
         },
         {
           "name": "valhalla_tiles.tar.part03",
-          "sizeBytes": 276195328,
-          "sha256": "e3881b5b97e63b66eac1f6974392f98d422e7cd6e6ecf2f774d384e572a43266",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-11-v1/valhalla_tiles.tar.part03"
+          "sizeBytes": 284530688,
+          "sha256": "770f198d51728ab279a92304c5f640a6ec8f9290974f4b755cc1da42e51f9ea4",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-routing-2026-12-v1/valhalla_tiles.tar.part03"
         }
       ]
     },
