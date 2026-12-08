@@ -34,48 +34,15 @@ SRC="$WORK_ROOT/planetiler-openmaptiles"
 OUT="$PWD/build/maps/$COUNTRY"
 CACHE="$WORK_ROOT/data"
 PBF_URL="https://download.geofabrik.de/europe/$AREA-latest.osm.pbf"
-PBF="$CACHE/sources/$AREA.osm.pbf"
+OSM_CACHE_MONTH="${OSM_CACHE_MONTH:-$(date -u +%Y-%m)}"
+OSM_CACHE_ROOT="${OSM_CACHE_ROOT:-$PWD/.osm-cache}"
+SOURCE_DIR="$OSM_CACHE_ROOT/$COUNTRY/$OSM_CACHE_MONTH"
+PBF="$SOURCE_DIR/$AREA.osm.pbf"
 
 rm -rf "$SRC"
 mkdir -p "$OUT" "$CACHE/sources"
 
-# Fetch the current regional extract directly, without Planetiler's Geofabrik index.
-# Only move the input into place once the published checksum matches.
-download_pbf() {
-  local expected actual attempt
-  for attempt in 1 2 3; do
-    echo "Downloading $PBF_URL (attempt $attempt/3)"
-    rm -f "$PBF.partial" "$PBF.md5.partial"
-
-    if curl -fL --retry 2 --retry-all-errors --retry-delay 5 \
-        --connect-timeout 20 --max-time 3600 \
-        -o "$PBF.partial" "$PBF_URL" \
-      && curl -fL --retry 2 --retry-all-errors --retry-delay 5 \
-        --connect-timeout 20 --max-time 60 \
-        -o "$PBF.md5.partial" "$PBF_URL.md5" \
-      && test -s "$PBF.partial"; then
-      expected="$(awk 'NR == 1 {print tolower($1)}' "$PBF.md5.partial")"
-      actual="$(md5sum "$PBF.partial" | awk '{print $1}')"
-      if [[ "$expected" =~ ^[0-9a-f]{32}$ ]] && [[ "$actual" == "$expected" ]]; then
-        mv -f "$PBF.partial" "$PBF"
-        rm -f "$PBF.md5.partial"
-        echo "Verified Geofabrik PBF checksum: $actual"
-        return 0
-      fi
-      echo "Geofabrik checksum mismatch (extract may have changed during download)." >&2
-    else
-      echo "Geofabrik extract or checksum download failed." >&2
-    fi
-    rm -f "$PBF.partial" "$PBF.md5.partial"
-    if [ "$attempt" -lt 3 ]; then
-      sleep 15
-    fi
-  done
-  echo "Unable to download a verified OSM extract from $PBF_URL" >&2
-  return 1
-}
-
-download_pbf
+OSM_CACHE_ROOT="$OSM_CACHE_ROOT" bash scripts/prepare-osm.sh "$COUNTRY" "$OSM_CACHE_MONTH"
 
 git clone --filter=blob:none https://github.com/openmaptiles/planetiler-openmaptiles.git "$SRC"
 git -C "$SRC" checkout "$UPSTREAM_COMMIT"
@@ -112,7 +79,7 @@ cat > "$OUT/build-info.txt" <<EOF
 country=$COUNTRY
 countryName=$COUNTRY_NAME
 area=$AREA
-pbfUrl=$PBF_URL
+$(cat "$SOURCE_DIR/source-info.txt")
 languages=$LANGUAGES
 upstreamCommit=$UPSTREAM_COMMIT
 output=$OUTPUT_NAME
