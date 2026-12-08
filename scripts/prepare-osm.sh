@@ -19,6 +19,7 @@ mkdir -p "$DIR"
 
 verify_source() {
   local expected actual downloaded
+  local PBF="${1:-$PBF}" META="${2:-$META}"
   test -s "$PBF" && test -s "$META" || return 1
   grep -Fxq "pbfUrl=$URL" "$META" || return 1
   grep -Fxq "pbfSourceMonth=$MONTH" "$META" || return 1
@@ -86,5 +87,39 @@ for attempt in 1 2 3; do
   fi
   if [ "$attempt" -lt 3 ]; then sleep 15; fi
 done
-echo "Unable to download a verified OSM extract from $URL" >&2
+echo "Direct Geofabrik download failed." >&2
+rm -f "$PBF.partial" "$PBF.md5.partial" "$META.partial"
+
+# A trusted repository release can provide the same verified public OSM data
+# when the hosted runner cannot reach Geofabrik. Never use another month.
+if [[ -n "${OSM_SOURCE_REPO:-}" ]] && command -v gh >/dev/null; then
+  TAG="osm-source-$COUNTRY-$MONTH"
+  STAGE="$(mktemp -d "$DIR/.fallback.XXXXXX")"
+  trap 'rm -rf -- "$STAGE"; rm -f "$PBF.partial" "$PBF.md5.partial" "$META.partial"' EXIT
+  echo "Trying Debian-provided OSM source: $OSM_SOURCE_REPO/$TAG"
+  if [[ "$(gh release view "$TAG" --repo "$OSM_SOURCE_REPO" --json isDraft --jq '.isDraft')" == false ]] &&
+     gh release download "$TAG" --repo "$OSM_SOURCE_REPO" \
+       --pattern 'source-info.txt' --pattern 'source.sha256' \
+       --pattern "$AREA.osm.pbf.part*" --dir "$STAGE"; then
+    shopt -s nullglob
+    parts=("$STAGE/$AREA.osm.pbf.part"*)
+    shopt -u nullglob
+    if (( ${#parts[@]} > 0 )); then
+      cat "${parts[@]}" > "$PBF.partial"
+      expected_sha="$(awk 'NR == 1 {print tolower($1)}' "$STAGE/source.sha256")"
+      actual_sha="$(sha256sum "$PBF.partial" | awk '{print $1}')"
+      if [[ "$expected_sha" =~ ^[0-9a-f]{64}$ ]] &&
+         [[ "$expected_sha" == "$actual_sha" ]] &&
+         verify_source "$PBF.partial" "$STAGE/source-info.txt"; then
+        mv -f "$PBF.partial" "$PBF"
+        mv -f "$STAGE/source-info.txt" "$META"
+        echo "OSM release fallback VERIFIED: $TAG"
+        cat "$META"
+        exit 0
+      fi
+    fi
+    echo "OSM release fallback integrity verification failed." >&2
+  fi
+fi
+echo "Unable to obtain a verified OSM extract for $COUNTRY/$MONTH" >&2
 exit 1
