@@ -113,6 +113,9 @@ jobs:
           key: osm-pbf-v1-${{ steps.config.outputs.country }}-${{ steps.osm-month.outputs.month }}
 
       - name: Prepare verified OSM source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OSM_SOURCE_REPO: ${{ github.repository }}
         run: bash scripts/prepare-osm.sh "$COUNTRY" "$OSM_CACHE_MONTH"
 
       - name: Save shared OSM source
