@@ -6,28 +6,28 @@
       "country": "de",
       "countryName": "Deutschland",
       "kind": "map",
-      "version": "2026-10-v2",
-      "sizeBytes": 2602671978,
-      "sha256": "8ad28ba097071f7d2c2c9bd5b7ad8fd6ad627a341a9adcf859475a25f679adf9",
+      "version": "2026-12-v1",
+      "sizeBytes": 2616185885,
+      "sha256": "ea821e9ded2f2a5b30c5faf7ff60e6ce0eaf6210a64bf0ea23a1f05dee404aa2",
       "fileName": "germany.pmtiles",
       "parts": [
         {
           "name": "germany.pmtiles.part00",
           "sizeBytes": 1073741824,
-          "sha256": "6b8e002f32ee816cd5e3afeb3e3afbc3d1c18cc5b84e2a703586bc0169a23cfe",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-10-v2/germany.pmtiles.part00"
+          "sha256": "c3bcc1ca6addb529fa422138c3c3150567197a2706775b5338ac44eb656a9f0e",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-12-v1/germany.pmtiles.part00"
         },
         {
           "name": "germany.pmtiles.part01",
           "sizeBytes": 1073741824,
-          "sha256": "9e4e2856333648dcd7500d247ca29476a1d8498d9a5b58ac238f12aae5b641c9",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-10-v2/germany.pmtiles.part01"
+          "sha256": "333b358141de142ac0052387d7e79c314df3fc7b7a486d244823750692da948a",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-12-v1/germany.pmtiles.part01"
         },
         {
           "name": "germany.pmtiles.part02",
-          "sizeBytes": 455188330,
-          "sha256": "a0c89c40b091100be5864a105196148c2b11e7512021b0c25718603cc9fbf5db",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-10-v2/germany.pmtiles.part02"
+          "sizeBytes": 468702237,
+          "sha256": "966ee29ee8ecd36b253d52e6412ecf25d2149c77b0c10335e38bffa61b7a6f36",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/de-map-2026-12-v1/germany.pmtiles.part02"
         }
       ]
     },
