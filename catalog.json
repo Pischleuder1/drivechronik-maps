@@ -90,16 +90,16 @@
       "country": "dk",
       "countryName": "Dänemark",
       "kind": "map",
-      "version": "2026-11-v1",
-      "sizeBytes": 310805759,
-      "sha256": "1de6aa1dcf98ed11bf038935e487734a762504b1e6cbfcc8416f0e4c1cf9083c",
+      "version": "2026-12-v1",
+      "sizeBytes": 311456094,
+      "sha256": "0f9ebbd510315d9d7ae8e0133a004cd46b0e24b9f137d07d20df9ebbbd57ec23",
       "fileName": "denmark.pmtiles",
       "parts": [
         {
           "name": "denmark.pmtiles",
-          "sizeBytes": 310805759,
-          "sha256": "1de6aa1dcf98ed11bf038935e487734a762504b1e6cbfcc8416f0e4c1cf9083c",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/dk-map-2026-11-v1/denmark.pmtiles"
+          "sizeBytes": 311456094,
+          "sha256": "0f9ebbd510315d9d7ae8e0133a004cd46b0e24b9f137d07d20df9ebbbd57ec23",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/dk-map-2026-12-v1/denmark.pmtiles"
         }
       ]
     },
