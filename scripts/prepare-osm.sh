@@ -46,13 +46,24 @@ echo "OSM cache MISS: $COUNTRY/$MONTH"
 # Do not create a new monthly cache with an extract downloaded in another month.
 [[ "$(date -u +%Y-%m)" == "$MONTH" ]] || exit 1
 trap 'rm -f "$PBF.partial" "$PBF.md5.partial" "$META.partial"' EXIT
+# Prefer IPv4 for the first two attempts; retain automatic address selection
+# as a fallback. Log DNS and connection details to diagnose runner failures.
+echo "Geofabrik DNS addresses:"
+getent ahostsv4 download.geofabrik.de || true
+getent ahostsv6 download.geofabrik.de || true
 for attempt in 1 2 3; do
-  echo "Downloading $URL (attempt $attempt/3)"
+  curl_family=(-4)
+  family_label="IPv4"
+  if [[ "$attempt" == 3 ]]; then
+    curl_family=()
+    family_label="automatic"
+  fi
+  echo "Downloading $URL (attempt $attempt/3, $family_label)"
   rm -f "$PBF.partial" "$PBF.md5.partial" "$META.partial"
-  if curl -fL --retry 2 --retry-all-errors --retry-delay 5 \
+  if curl "${curl_family[@]}" -fL --verbose --retry 2 --retry-all-errors --retry-delay 5 \
       --connect-timeout 20 --max-time 3600 \
       -o "$PBF.partial" "$URL" \
-    && curl -fL --retry 2 --retry-all-errors --retry-delay 5 \
+    && curl "${curl_family[@]}" -fL --verbose --retry 2 --retry-all-errors --retry-delay 5 \
       --connect-timeout 20 --max-time 60 \
       -o "$PBF.md5.partial" "$URL.md5" \
     && test -s "$PBF.partial"; then
