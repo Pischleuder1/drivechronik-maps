@@ -126,16 +126,16 @@
       "country": "nl",
       "countryName": "Niederlande",
       "kind": "map",
-      "version": "2026-11-v1",
-      "sizeBytes": 570120661,
-      "sha256": "d09dc52f575d3e03636afb6d258b05697a1427f108d663f08d86eb18bbbd7ba6",
+      "version": "2026-12-v1",
+      "sizeBytes": 571246365,
+      "sha256": "fd86201e196704e685582cb6bdd99e002ca833358601403c5c0d5407e9e39b3d",
       "fileName": "netherlands.pmtiles",
       "parts": [
         {
           "name": "netherlands.pmtiles",
-          "sizeBytes": 570120661,
-          "sha256": "d09dc52f575d3e03636afb6d258b05697a1427f108d663f08d86eb18bbbd7ba6",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/nl-map-2026-11-v1/netherlands.pmtiles"
+          "sizeBytes": 571246365,
+          "sha256": "fd86201e196704e685582cb6bdd99e002ca833358601403c5c0d5407e9e39b3d",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/nl-map-2026-12-v1/netherlands.pmtiles"
         }
       ]
     },
