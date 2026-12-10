@@ -108,16 +108,16 @@
       "country": "dk",
       "countryName": "Dänemark",
       "kind": "routing",
-      "version": "2026-11-v1",
-      "sizeBytes": 354426880,
-      "sha256": "73fd8cde1668d1f43add5ae313f8878e6460363ca8a154e9f424ab91bd957449",
+      "version": "2026-12-v1",
+      "sizeBytes": 355563520,
+      "sha256": "8b36698796d4b3c8768c340b1dabf279d2d4b70c4c8b47a9da00e9da8b93d5d9",
       "fileName": "valhalla_tiles.tar",
       "parts": [
         {
           "name": "valhalla_tiles.tar",
-          "sizeBytes": 354426880,
-          "sha256": "73fd8cde1668d1f43add5ae313f8878e6460363ca8a154e9f424ab91bd957449",
-          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/dk-routing-2026-11-v1/valhalla_tiles.tar"
+          "sizeBytes": 355563520,
+          "sha256": "8b36698796d4b3c8768c340b1dabf279d2d4b70c4c8b47a9da00e9da8b93d5d9",
+          "url": "https://github.com/Pischleuder1/drivechronik-maps/releases/download/dk-routing-2026-12-v1/valhalla_tiles.tar"
         }
       ]
     },
