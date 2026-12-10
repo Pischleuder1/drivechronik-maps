@@ -33,7 +33,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-offline-map
+  group: offline-osm-${{ github.ref_name }}-${{ inputs.country || (contains(github.event.schedule, ' 7 ') && 'de' || contains(github.event.schedule, ' 8 ') && 'dk' || 'nl') }}
   cancel-in-progress: false
 
 jobs:
@@ -180,6 +180,33 @@ jobs:
             echo "Downloaded from FAU mirror."
 
           fi
+      - name: Select OSM snapshot month
+        id: osm-month
+        run: |
+          MONTH="$(date -u +%Y-%m)"
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
+          echo "OSM_CACHE_MONTH=$MONTH" >> "$GITHUB_ENV"
+
+      - name: Restore shared OSM source
+        id: osm-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .osm-cache/${{ steps.config.outputs.country }}/${{ steps.osm-month.outputs.month }}
+          key: osm-pbf-v1-${{ steps.config.outputs.country }}-${{ steps.osm-month.outputs.month }}
+
+      - name: Prepare verified OSM source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OSM_SOURCE_REPO: ${{ github.repository }}
+        run: bash scripts/prepare-osm.sh "$COUNTRY" "$OSM_CACHE_MONTH"
+
+      - name: Save shared OSM source
+        if: steps.osm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .osm-cache/${{ steps.config.outputs.country }}/${{ steps.osm-month.outputs.month }}
+          key: ${{ steps.osm-cache.outputs.cache-primary-key }}
+
       - name: Build DriveChronik map
         run: |
           bash scripts/build-map.sh "$COUNTRY"

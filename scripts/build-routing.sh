@@ -31,8 +31,14 @@ OUT="$PWD/build/routing/$COUNTRY"
 rm -rf "$OUT"
 mkdir -p "$OUT" "$WORK_ROOT"
 
-echo "Downloading $PBF_URL"
-curl -fL --retry 3 --retry-delay 5 "$PBF_URL" -o "$OUT/$PBF_NAME"
+OSM_CACHE_MONTH="${OSM_CACHE_MONTH:-$(date -u +%Y-%m)}"
+OSM_CACHE_ROOT="${OSM_CACHE_ROOT:-$PWD/.osm-cache}"
+SOURCE_DIR="$OSM_CACHE_ROOT/$COUNTRY/$OSM_CACHE_MONTH"
+PBF="$SOURCE_DIR/${PBF_NAME%-latest.osm.pbf}.osm.pbf"
+
+OSM_CACHE_ROOT="$OSM_CACHE_ROOT" bash scripts/prepare-osm.sh "$COUNTRY" "$OSM_CACHE_MONTH"
+# Keep the cache intact if Valhalla removes or modifies its input.
+cp --reflink=auto "$PBF" "$OUT/$PBF_NAME"
 
 echo "Generating Valhalla configuration"
 docker run --rm \
@@ -105,7 +111,7 @@ stat -c '%s' "$OUT/valhalla_tiles.tar" | tee "$OUT/valhalla_tiles.tar.size"
 cat > "$OUT/build-info.txt" <<EOF
 country=$COUNTRY
 countryName=$COUNTRY_NAME
-pbfUrl=$PBF_URL
+$(cat "$SOURCE_DIR/source-info.txt")
 valhallaImage=$VALHALLA_IMAGE
 output=valhalla_tiles.tar
 EOF
